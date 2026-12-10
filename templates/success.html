@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Order placed | QuickBite{% endblock %}
+{% block content %}
+<div class="empty success"><div>🎉</div><p class="eyebrow">ORDER CONFIRMED</p><h1>Thank you, {{ name }}!</h1><p>Your demo order for <strong>₹{{ total }}</strong> has been placed successfully.</p><p class="muted">This sample app does not process real payments or dispatch deliveries.</p><a class="button" href="{{ url_for('index') }}">Back to menu</a></div>
+{% endblock %}

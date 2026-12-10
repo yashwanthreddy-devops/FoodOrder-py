@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Your Cart | QuickBite{% endblock %}
+{% block content %}
+<p class="eyebrow">YOUR ORDER</p><h1>Your cart</h1>
+{% if cart_items %}
+<form method="post" action="{{ url_for('update_cart') }}">
+  <div class="cart-list">
+  {% for item in cart_items %}
+    <div class="cart-row"><div class="cart-emoji">{{ item.emoji }}</div><div class="cart-name"><strong>{{ item.name }}</strong><span>₹{{ item.price }} each</span></div><label>Qty <input type="number" min="0" max="99" name="{{ item.id }}" value="{{ item.quantity }}"></label><strong>₹{{ item.subtotal }}</strong></div>
+  {% endfor %}
+  </div>
+  <button class="button secondary" type="submit">Update cart</button>
+</form>
+<div class="total-row"><span>Total</span><strong>₹{{ total }}</strong></div>
+<a class="button" href="{{ url_for('checkout') }}">Proceed to checkout</a>
+{% else %}
+<div class="empty"><div>🛒</div><h2>Your cart is empty</h2><p>Add something delicious from the menu.</p><a class="button" href="{{ url_for('index') }}">Browse menu</a></div>
+{% endif %}
+{% endblock %}

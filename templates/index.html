@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Menu | QuickBite{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">GOOD FOOD, GOOD MOOD</p><h1>What are you<br>craving today?</h1><p>Choose your favourites and order in a few clicks.</p><a class="button" href="#menu">Explore menu</a></div>
+  <div class="hero-art">🍔<span>🍕</span><span>🍟</span></div>
+</section>
+<div class="section-heading" id="menu"><div><p class="eyebrow">OUR MENU</p><h2>Popular dishes</h2></div><a href="{{ url_for('cart') }}">View cart →</a></div>
+<div class="menu-grid">
+  {% for item in menu %}
+  <article class="food-card">
+    <div class="food-art">{{ item.emoji }}</div>
+    <div class="food-info"><span class="category">{{ item.category }}</span><h3>{{ item.name }}</h3><p>{{ item.description }}</p>
+      <div class="card-bottom"><strong>₹{{ item.price }}</strong><form method="post" action="{{ url_for('add_to_cart', item_id=item.id) }}"><button class="button small" type="submit">Add +</button></form></div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}
