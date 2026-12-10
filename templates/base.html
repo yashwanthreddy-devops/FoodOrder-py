@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}QuickBite{% endblock %}</title>
+  <title>{% block title %}NaveenaBites{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{{ url_for('index') }}">🍽️ QuickBite</a>
+    <a class="brand" href="{{ url_for('index') }}">🍽️ NaveenaBites</a>
     <nav><a href="{{ url_for('index') }}">Menu</a><a href="{{ url_for('cart') }}">Cart</a></nav>
   </header>
   <main class="container">
